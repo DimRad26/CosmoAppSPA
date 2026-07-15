@@ -1,6 +1,6 @@
 // @ts-ignore
 import React, {useEffect, useState} from 'react'
-import {BrowserRouter as Router, Routes, Route, Link} from 'react-router-dom';
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 // @ts-ignore
 import reactLogo from './assets/react.svg'
 // @ts-ignore
@@ -11,17 +11,6 @@ import heroImg from './assets/hero.png'
 import nasaLogo from './assets/nasa_logo.png'
 import {Component1} from "./components/component1";
 import './App.css'
-
-function complexComponent(props) {
-  const component = <props.Component1>
-    <props.Component2>
-      <button type="button"></button>
-    </props.Component2>
-    <props.Component3>
-      props.Com
-    </props.Component3>
-  </props.Component1>
-}
 
 function Template(props) {
   return <div>
@@ -43,16 +32,19 @@ function NASA() {
 function ButtonCounter() {
   const [count, setCount] = useState(parseInt(localStorage.getItem("NASAclicker")));
 
-  useEffect(() => {setCount(parseInt(localStorage.getItem("NASAclicker")))}, [count, setCount]);
+  useEffect(() => {localStorage.setItem("NASAclicker", String(count))}, [count]);
 
   return <button type="button"
                  className="counter"
-                 onClick={() => { localStorage.setItem("NASAclicker", String(count + 1)); setCount(count + 1); }}>
+                 onClick={() => {setCount(count + 1)}}>
     NASA clicker: {count}!
   </button>
 }
 
 function App() {
+  if (!localStorage.getItem("NASAclicker")) {
+    localStorage.setItem("NASAclicker", "0");
+  }
   const [count, setCount] = useState(0)
 
   return (
