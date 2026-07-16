@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import {Image} from './Image';
+import {ImageType} from './image';
 
 export class AxiosRequest {
     apiClient: AxiosInstance;
@@ -13,23 +13,23 @@ export class AxiosRequest {
         });
     }
 
-    getRequest(url: string) {
-        return this.apiClient.get(url);
+    async getToday(): Promise<ImageType> {
+        const res = await this.apiClient.get<ImageType>("/today");
+        return res.data
     }
 
-    getToday() {
-        return this.apiClient.get<Image>("/today");
+    async getDate(date: string) {
+        const res = await this.apiClient.get<ImageType>("/photos?date=" + date);
+        return res.data
     }
-
-    getDate(date: string) {
-        return this.apiClient.get<Image>("/photos?date=" + date);
+    //
+    async getRange(startDate: string, endDate: string, page: number = 1) {
+        const res = await this.apiClient.get<ImageType[]>("/photos/interval?start_date=" + startDate + "&end_date=" + endDate + "&page=" + String(page));
+        return res.data
     }
-
-    getInterval(startDate: string, endDate: string, page: number) {
-        return this.apiClient.get<Image[]>("/photos/interval?start_date=" + startDate + "&end_date=" + endDate + "&page=" + String(page));
-    }
-
-    getRandom(count: number) {
-        return this.apiClient.get<Image>("photos/random?count=" + String(count));
+    //
+    async getRandom(count: number) {
+        const res = await this.apiClient.get<ImageType[]>("photos/random?count=" + String(count));
+        return res.data
     }
 }

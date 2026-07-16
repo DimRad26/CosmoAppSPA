@@ -39,7 +39,7 @@ function SelectType() {
     const [selectedOption, setSelectedOption] = useState(ImageOptions.Today);
     const [imageSection, setImageSection] = useState(<div style={{width: '100px', height: '100px', backgroundColor: 'purple'}}></div>);
 
-    const selectionMenu = <div>
+    const selectionMenu = <div style={{width:'50%'}}>
         <h3>Select then image u want!</h3>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
             <button className={(selectedOption === 0) ? "counter_selected" : "counter"}
@@ -72,7 +72,7 @@ function SelectType() {
 
     return <div style={{width: '100%',
                         display: 'flex',
-                        justifyContent: 'space-around',
+                        justifyContent: 'space-evenly',
                         alignItems: 'center'}}>
         {selectionMenu}
         {imageSection}
