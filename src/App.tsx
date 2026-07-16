@@ -1,33 +1,79 @@
-import { useState } from 'react'
+// @ts-ignore
+import React, {useEffect, useState} from 'react'
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
+// @ts-ignore
 import reactLogo from './assets/react.svg'
+// @ts-ignore
 import viteLogo from './assets/vite.svg'
+// @ts-ignore
 import heroImg from './assets/hero.png'
+// @ts-ignore
+import nasaLogo from './assets/nasa_logo.png'
+import {Component1} from "./components/component1";
 import './App.css'
 
+function Template(props) {
+  return <div>
+    <h2>{props.title}</h2>
+    <p>{props.paragraph1}</p>
+    <p>{props.paragraph2}</p>
+    <img src={props.image} className="base" height={props.size} alt="" />
+  </div>
+}
+
+function NASA() {
+  return <Template title="WELCOME TO NASA"
+                   paragraph1="Information is important!"
+                   paragraph2="But MORE Information is MUCH MORE IMPORTANT!!!"
+                   image={nasaLogo}
+                   size={90}/>
+}
+
+function ButtonCounter() {
+  const [count, setCount] = useState(parseInt(localStorage.getItem("NASAclicker")));
+
+  useEffect(() => {localStorage.setItem("NASAclicker", String(count))}, [count]);
+
+  return <button type="button"
+                 className="counter"
+                 onClick={() => {setCount(count + 1)}}>
+    NASA clicker: {count}!
+  </button>
+}
+
 function App() {
+  if (!localStorage.getItem("NASAclicker")) {
+    localStorage.setItem("NASAclicker", "0");
+  }
   const [count, setCount] = useState(0)
 
   return (
-    <>
+    <Router>
       <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+          <div className="hero">
+            <img src={heroImg} className="base" width="170" height="179" alt=""/>
+            <img src={reactLogo} className="framework" alt="React logo"/>
+            <img src={viteLogo} className="vite" alt="Vite logo"/>
+          </div>
+          <Routes>
+            <Route path="/" element={<>
+              <div>
+                <h1>Get started!!!</h1>
+                <p>
+                  Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+                </p>
+              </div>
+              <button
+              type="button"
+              className="counter"
+              onClick={() => setCount((count) => count + 1)}
+            >
+              Count is {count}
+            </button>
+            </>}/>
+            <Route path="/nasa" element={<><NASA /><ButtonCounter/></>}/>
+            <Route path="/counter" element={<Component1/>}/>
+          </Routes>
       </section>
 
       <div className="ticks"></div>
@@ -115,7 +161,7 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
-    </>
+    </Router>
   )
 }
 
